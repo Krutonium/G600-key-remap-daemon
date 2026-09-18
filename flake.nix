@@ -41,7 +41,7 @@
               type = lib.types.package;
               # Referenced via the outer `outputs` closure, not as a module arg — keeps
               # this out of the self/_module.args infinite-recursion trap.
-              default = self.packages.${pkgs.system}.default;
+              default = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
               description = "Package providing bin/g600-key-remap-daemon. Defaults to this flake's own build.";
             };
           };
