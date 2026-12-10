@@ -114,6 +114,10 @@ internal static class Program
             }
 
             var (type, code, value) = LinuxInput.ParseInputEvent(buf);
+            // Filter out erronious "ctrl" events - No idea why this is an issue.
+            if (type == LinuxInput.EV_KEY && code == 29 || code == 97)
+                continue;
+               
             if (type == LinuxInput.EV_KEY && RemapTable.TryGetValue(code, out ushort mapped))
             {
                 LinuxInput.WriteInputEvent(buf, type, mapped, value);
