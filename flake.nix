@@ -21,12 +21,12 @@
           #   nix run .#default.fetch-deps -- ./deps.json
           # then commit deps.json alongside this flake.
           nugetDeps = ./deps.json;
-          dotnet-sdk = pkgs.dotnet-sdk_9;
-          dotnet-runtime = pkgs.dotnet-runtime_9;
+          dotnet-sdk = pkgs.dotnet-sdk_10;
+          dotnet-runtime = pkgs.dotnet-runtime_10;
         };
 
         devShells.default = pkgs.mkShell {
-          packages = [ pkgs.dotnet-sdk_9 ];
+          packages = [ pkgs.dotnet-sdk_10 ];
         };
       };
 
